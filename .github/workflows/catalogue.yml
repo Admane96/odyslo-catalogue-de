@@ -1,7 +1,7 @@
 name: Catalogue OSM
 
 # Construit chaque mois le catalogue d'Odyslo (lieux, restaurants, lignes de transport, ombre, eau)
-# pour l'Allemagne, à partir des données OpenStreetMap (Geofabrik),
+# pour l'Allemagne, la Suisse, le Luxembourg, l'Autriche, la Belgique et les Pays-Bas, à partir des données OpenStreetMap (Geofabrik),
 # puis le publie sur GitHub Pages. Le bouton « Run workflow » permet de le lancer à la main.
 on:
   schedule:
@@ -31,7 +31,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     env:
-      PAYS: "germany"
+      PAYS: "germany switzerland luxembourg austria belgium netherlands"
     steps:
       - name: Récupérer le programme
         uses: actions/checkout@v5

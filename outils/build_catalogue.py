@@ -38,7 +38,28 @@ NOMS = {
     "germany": {"wc": "Öffentliche Toilette", "water": "Trinkwasser", "pharm": "Apotheke", "atm": "Geldautomat",
                "convenience": "Lebensmittelgeschäft", "supermarket": "Supermarkt", "flor": "Blumenladen", "play": "Spielplatz", "dog": "Hundeauslauf",
                "hut": "Hütte", "spring": "Quelle", "picnic": "Picknickplatz", "wfall": "Wasserfall"},
+    "united-kingdom": {"wc": "Public toilets", "water": "Drinking water", "pharm": "Pharmacy", "atm": "Cash machine",
+               "convenience": "Convenience shop", "supermarket": "Supermarket", "flor": "Florist", "play": "Playground", "dog": "Dog park",
+               "hut": "Hut", "spring": "Spring", "picnic": "Picnic site", "wfall": "Waterfall"},
 }
+NOMS["netherlands"] = {"wc": "Openbaar toilet", "water": "Drinkwater", "pharm": "Apotheek", "atm": "Geldautomaat",
+               "convenience": "Buurtwinkel", "supermarket": "Supermarkt", "flor": "Bloemist", "play": "Speeltuin", "dog": "Hondenuitlaatplaats",
+               "hut": "Hut", "spring": "Bron", "picnic": "Picknickplaats", "wfall": "Waterval"}
+NOMS["portugal"] = {"wc": "Casa de banho pública", "water": "Água potável", "pharm": "Farmácia", "atm": "Multibanco",
+               "convenience": "Mercearia", "supermarket": "Supermercado", "flor": "Florista", "play": "Parque infantil", "dog": "Parque canino",
+               "hut": "Abrigo", "spring": "Nascente", "picnic": "Parque de merendas", "wfall": "Cascata"}
+NOMS["denmark"] = {"wc": "Offentligt toilet", "water": "Drikkevand", "pharm": "Apotek", "atm": "Hæveautomat",
+               "convenience": "Købmand", "supermarket": "Supermarked", "flor": "Blomsterhandler", "play": "Legeplads", "dog": "Hundeskov",
+               "hut": "Hytte", "spring": "Kilde", "picnic": "Picnicplads", "wfall": "Vandfald"}
+NOMS["andorra"] = {"wc": "Lavabos públics", "water": "Aigua potable", "pharm": "Farmàcia", "atm": "Caixer automàtic",
+               "convenience": "Botiga de queviures", "supermarket": "Supermercat", "flor": "Floristeria", "play": "Parc infantil", "dog": "Zona per a gossos",
+               "hut": "Refugi", "spring": "Font", "picnic": "Àrea de pícnic", "wfall": "Cascada"}
+NOMS["switzerland"] = NOMS["united-kingdom"]    # Suisse : en anglais
+NOMS["belgium"] = NOMS["united-kingdom"]        # Belgique (plusieurs langues) : en anglais, comme la Suisse
+NOMS["ireland-and-northern-ireland"] = NOMS["united-kingdom"]
+NOMS["austria"] = NOMS["germany"]
+NOMS["luxembourg"] = NOMS["france"]      # Luxembourg : français
+NOMS["monaco"] = NOMS["france"]
 NOM = NOMS["france"]   # remplacé par la langue du pays en cours de construction (voir build)
 
 def _poi_of(t):
@@ -80,7 +101,9 @@ def poi_of(t):
     return q
 
 # Sésame (chasse au trésor) : lieux publics qui peuvent servir de trésor, rangés à part (« x ») pour ne rien changer aux autres fonctions
-SES_KIOSQUE = {"france": "Kiosque", "italy": "Chiosco", "spain": "Quiosco", "germany": "Musikpavillon"}
+SES_KIOSQUE = {"france": "Kiosque", "italy": "Chiosco", "spain": "Quiosco", "germany": "Musikpavillon", "switzerland": "Bandstand", "luxembourg": "Kiosque", "united-kingdom": "Bandstand",
+               "austria": "Musikpavillon", "belgium": "Bandstand", "netherlands": "Muziektent", "ireland-and-northern-ireland": "Bandstand",
+               "portugal": "Coreto", "denmark": "Musikpavillon", "monaco": "Kiosque", "andorra": "Templet"}
 def ses_of(t, country):
     if t.get("access") in ("private", "no") or t.get("foot") in ("private", "no"): return None
     n = t.get("name"); a = t.get("amenity"); h = t.get("historic"); w = (t.get("wikipedia") or "")[:120]
